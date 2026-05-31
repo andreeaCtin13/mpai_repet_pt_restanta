@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+</head>
+<body>
+    Buna! Iata ce programari sunt in sistem:
+    <h2>Adauga Programare</h2>
+    <form th:action="@{/postProgramare}" th:object="${programare}" method="post">
+        <label>Id Pacient</label>
+        <input type="text" th:field="*{pacientId}" placeholder="Id programare"/>
+        <label>Medic</label>
+        <input type="text" th:field="*{medic}" placeholder="Medic"/>
+        <label>Data</label>
+        <input type="text" th:field="*{data}" placeholder="DD/MM/YYYY"/>
+        <label>Ora</label>
+        <input type="text" th:field="*{ora}" placeholder="24:60:60"/>
+        <button type="submit">Adauga programare</button>
+    </form>
+    <h2>Adauga Pacient</h2>
+    <form th:action="@{/postPacient}" th:object="${pacient}" method="post">
+        <label>Nume Pacient</label>
+        <input type="text" th:field="*{nume}" placeholder="Nume pacient"/>
+        <button type="submit">Adauga pacient</button>
+    </form>
+    <h2>Schimba status programare</h2>
+
+<!--    @PathVariable → iei date din URL-->
+<!--    @RequestParam → iei date din parametrii request-ului-->
+
+    <form th:action="@{/updateProgramare}" method="post">
+        <label>Id programare</label>
+<!--        pui name ca si atribut pe tag ul html atunci cand utilizezi RequestParam-->
+        <input type="text" name="id" placeholder="Id programare"/>
+        <select name="stare">
+            <option value="CONFIRMATA">CONFIRMATA</option>
+            <option value="SOLICITATA">SOLICITATA</option>
+            <option value="EFECTUATA">EFECTUATA</option>
+            <option value="ANULATA">ANULATA</option>
+        </select>
+        <button type="submit">Schimba status</button>
+    </form>
+    <hr>
+    <table >
+        <tr>
+            <th>Id Pacient</th>
+            <th>Nume Pacient</th>
+            <th>Id Programare</th>
+            <th>Medic</th>
+            <th>Ora</th>
+            <th>Data</th>
+            <th>Stare programare</th>
+        </tr>
+
+        <th:block th:each="pacient : ${pacienti}">
+
+            <!-- pacient cu programari -->
+            <tr th:each="programare : ${pacient.programari}"
+                th:if="${pacient.programari != null and !pacient.programari.isEmpty()}">
+
+                <td th:text="${pacient.id}"></td>
+                <td th:text="${pacient.nume}"></td>
+                <td th:text="${programare.id}"></td>
+                <td th:text="${programare.medic}"></td>
+                <td th:text="${programare.ora}"></td>
+                <td th:text="${#dates.format(programare.data, 'dd/MM/yyyy')}"></td>
+                <td th:text="${programare.stare}"></td>
+                <td>
+                    <a th:href="@{/deleteProgramare/{id}(id=${programare.id})}">
+                        Sterge programare
+                    </a>
+                </td>
+            </tr>
+
+            <!-- pacient fara programari -->
+            <tr th:if="${pacient.programari == null or pacient.programari.isEmpty()}">
+                <td th:text="${pacient.id}"></td>
+                <td th:text="${pacient.nume}"></td>
+                <td colspan="5">Nu are programari</td>
+            </tr>
+
+        </th:block>
+    </table>
+</body>
+</html>

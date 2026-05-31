@@ -1,0 +1,87 @@
+[
+  {
+    "nume": "Andreea",
+    "programari": [
+      {
+        "medic": "Adrian Atasiei",
+        "ora": "15:00",
+        "zi": "15/06/2026",
+        "stare": "SOLICITATA"
+      },
+      {
+        "medic": "Adrian Atasiei",
+        "ora": "11:00",
+        "zi": "18/06/2026",
+        "stare": "CONFIRMATA"
+      }
+    ]
+  },
+  {
+    "nume": "Maria",
+    "programari": [
+      {
+        "medic": "Viorela Atasiei",
+        "ora": "15:00",
+        "zi": "15/06/2026",
+        "stare": "CONFIRMATA"
+      },
+      {
+        "medic": "Viorela Atasiei",
+        "ora": "11:00",
+        "zi": "18/06/2026",
+        "stare": "EFECTUATA"
+      }
+    ]
+  },
+  {
+    "nume": "Ionel",
+    "programari": [
+      {
+        "medic": "Viorela Atasiei",
+        "ora": "15:00",
+        "zi": "15/06/2026",
+        "stare": "SOLICITATA"
+      },
+      {
+        "medic": "Victor Atasiei",
+        "ora": "11:00",
+        "zi": "18/06/2026",
+        "stare": "ANULATA"
+      }
+    ]
+  },
+  {
+    "nume": "Teodora",
+    "programari": [
+      {
+        "medic": "Merinda Atasiei",
+        "ora": "15:00",
+        "zi": "15/06/2026",
+        "stare": "CONFIRMATA"
+      },
+      {
+        "medic": "Mimi Atasiei",
+        "ora": "11:00",
+        "zi": "18/06/2026",
+        "stare": "SOLICITATA"
+      }
+    ]
+  },
+  {
+    "nume": "Cosmina",
+    "programari": [
+      {
+        "medic": "Cornel Atasiei",
+        "ora": "15:00",
+        "zi": "15/06/2026",
+        "stare": "ANULATA"
+      },
+      {
+        "medic": "Cristian Atasiei",
+        "ora": "11:00",
+        "zi": "18/06/2026",
+        "stare": "SOLICITATA"
+      }
+    ]
+  }
+]
